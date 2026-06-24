@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pertunangan: Claris & Gina</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        torajaRed: '#7A0C11', // Deep Red Maroon
+                        torajaCrimson: '#4C0508', // Darker Red
+                        torajaGold: '#D4AF37', // Beautiful Gold
+                        torajaGoldLight: '#F3E5AB', // Warm soft gold
+                        torajaDark: '#120203', // Elegant almost-black
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom spring/pop-up animation for scroll effect */
+        .scroll-pop {
+            opacity: 0;
+            transform: scale(0.9) translateY(50px);
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .scroll-pop.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+        /* Custom golden shimmer text effect */
+        .text-shimmer {
+            background: linear-gradient(to right, #AA7C11 0%, #F3E5AB 50%, #AA7C11 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 4s linear infinite;
+        }
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+        /* Pulse for cover design elements */
+        .glow-pulse {
+            animation: glow 3s infinite alternate;
+        }
+        @keyframes glow {
+            0% { filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.4)); }
+            100% { filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.8)); }
+        }
+        /* Custom elegant scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #120203;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+        /* Toraja geometric line background pattern */
+        .bg-toraja-pattern {
+            background-color: #7A0C11;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.15) 1px, transparent 0), radial-gradient(rgba(212, 175, 55, 0.1) 2px, transparent 0);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+    </style>
+</head>
+<body class="bg-torajaDark text-white font-inter overflow-hidden relative selection:bg-torajaGold selection:text-torajaDark">
+
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+        <!-- Fallback music link -->
+    </audio>
+    <div id="music-btn" class="fixed bottom-6 right-6 z-50 bg-torajaGold text-torajaDark w-12 h-12 rounded-full flex items-center justify-center shadow-2xl cursor-pointer border border-torajaGoldLight hover:scale-110 active:scale-95 transition-all duration-300 hidden">
+        <i id="music-icon" class="fas fa-compact-disc text-xl animate-spin"></i>
+    </div>
+
+    <div id="cover-screen" class="fixed inset-0 z-[100] flex flex-col justify-between items-center bg-torajaDark transition-all duration-1000 ease-in-out p-6 text-center">
+        <!-- Deep Red Gradient Overlays with gold borders -->
+        <div class="absolute inset-4 border-2 border-torajaGold opacity-40 rounded-xl pointer-events-none"></div>
+        <div class="absolute inset-6 border border-torajaGold/20 rounded-xl pointer-events-none"></div>
+        
+        <!-- Header Motif Toraja Pa'barre Allo (Sun Symbol) -->
+        <div class="mt-8 z-10">
+            <svg class="w-32 h-32 mx-auto glow-pulse text-torajaGold fill-current" viewBox="0 0 100 100">
+                <!-- Pa'barre Allo geometric sun representation -->
+                <circle cx="50" cy="50" r="16" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="50" cy="50" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="50" cy="50" r="4" fill="currentColor"/>
+                <g stroke="currentColor" stroke-width="1.5">
+                    <line x1="50" y1="5" x2="50" y2="30"/>
+                    <line x1="50" y1="70" x2="50" y2="95"/>
+                    <line x1="5" y1="50" x2="30" y2="50"/>
+                    <line x1="70" y1="50" x2="95" y2="50"/>
+                    <line x1="18.2" y1="18.2" x2="35.9" y2="35.9"/>
+                    <line x1="64.1" y1="64.1" x2="81.8" y2="81.8"/>
+                    <line x1="81.8" y1="18.2" x2="64.1" y2="35.9"/>
+                    <line x1="35.9" y1="64.1" x2="18.2" y2="81.8"/>
+                </g>
+                <!-- Outer spikes -->
+                <path d="M50 0 L53 10 L47 10 Z" fill="currentColor"/>
+                <path d="M50 100 L53 90 L47 90 Z" fill="currentColor"/>
+                <path d="M0 50 L10 53 L10 47 Z" fill="currentColor"/>
+                <path d="M100 50 L90 53 L90 47 Z" fill="currentColor"/>
+            </svg>
+            <p class="font-cinzel text-xs tracking-[0.3em] text-torajaGold mt-4 uppercase">Mendolo Sangulele</p>
+            <h2 class="text-sm font-light text-torajaGoldLight/70 tracking-[0.15em] mt-2">UNDANGAN PERTUNANGAN</h2>
+        </div>
+
+        <!-- Names Section -->
+        <div class="z-10 my-auto">
+            <h1 class="font-cinzel text-4xl md:text-6xl font-bold text-shimmer tracking-wider">Claris & Gina</h1>
+            <div class="w-24 h-[1px] bg-torajaGold mx-auto my-6 relative">
+                <div class="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-torajaGold rotate-45"></div>
+            </div>
+            <p class="text-xs tracking-[0.2em] text-torajaGoldLight/90 uppercase">Kepada Bapak/Ibu/Saudara/i:</p>
+            <div id="recipient-box" class="mt-4 px-6 py-3 bg-torajaRed/20 border border-torajaGold/30 inline-block rounded-lg backdrop-blur-sm">
+                <h3 id="recipient-name" class="font-playfair text-xl md:text-2xl text-torajaGold font-bold">Tamu Kehormatan</h3>
+            </div>
+        </div>
+
+        <!-- Button to open -->
+        <div class="mb-8 z-10">
+            <button onclick="openInvitation()" class="px-8 py-3.5 bg-gradient-to-r from-[#AA7C11] via-[#D4AF37] to-[#AA7C11] text-torajaDark font-cinzel font-bold text-sm tracking-widest rounded-full shadow-lg shadow-torajaRed/50 hover:shadow-torajaGold/30 hover:scale-105 active:scale-95 transition-all duration-300 group">
+                <i class="fas fa-envelope-open mr-2 group-hover:animate-bounce"></i> BUKA UNDANGAN
+            </button>
+            <p class="text-[10px] text-torajaGoldLight/50 mt-4 tracking-wider font-light">*Menggunakan musik pengiring (audio)</p>
+        </div>
+    </div>
+
+    <div id="main-content" class="hidden min-h-screen bg-torajaDark relative">
+
+        <!-- Top Static Border Frame -->
+        <div class="fixed inset-0 pointer-events-none border-[12px] border-torajaDark z-40"></div>
+        <div class="fixed inset-2 pointer-events-none border-2 border-torajaGold opacity-30 z-40 rounded-lg"></div>
+
+        <!-- Section 1: Hero Banner (Torajan Heritage Vibe) -->
+        <section class="min-h-screen flex flex-col justify-center items-center px-6 relative overflow-hidden bg-cover bg-center" style="background-image: linear-gradient(to bottom, rgba(18,2,3,0.85), rgba(76,5,8,0.95));">
+            <!-- Overlay decorative SVG lines for modern look -->
+            <div class="absolute inset-0 bg-toraja-pattern opacity-10"></div>
+            
+            <div class="text-center z-10 max-w-2xl px-4 scroll-pop">
+                <span class="font-cinzel text-sm tracking-[0.3em] text-torajaGold">PERTUNANGAN KUDUS KATOLIK</span>
+                <div class="w-16 h-[2px] bg-torajaGold mx-auto my-4"></div>
+                
+                <!-- Toraja Buffalo Icon Symbol (Symbol of Wealth, Status, Honor in Toraja) -->
+                <div class="w-20 h-20 mx-auto my-3 text-torajaGold">
+                    <svg viewBox="0 0 100 100" class="fill-current w-full h-full opacity-90">
+                        <!-- Abstract Toraja Horn representation -->
+                        <path d="M10,20 C40,10 60,10 90,20 C85,45 75,55 50,60 C25,55 15,45 10,20 Z" fill="none" stroke="currentColor" stroke-width="4"/>
+                        <path d="M50,60 L50,90 M40,90 L60,90" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                        <ellipse cx="50" cy="38" rx="14" ry="10" fill="currentColor"/>
+                    </g>
+                    </svg>
+                </div>
+
+                <h1 class="font-cinzel text-5xl md:text-7xl font-bold text-shimmer mt-4 mb-2">Claris & Gina</h1>
+                <p class="font-playfair text-lg text-torajaGoldLight/90 italic mt-4">“Maka mereka bukan lagi dua, melainkan satu.”</p>
+                <p class="text-sm text-torajaGold tracking-[0.25em] font-medium mt-6 uppercase"><i class="far fa-calendar-alt mr-2"></i> 08 Juli 2026</p>
+                
+                <div class="mt-12 animate-bounce">
+                    <a href="#liturgi-verse" class="text-torajaGoldLight/50 text-xs tracking-widest uppercase">
+                        Gulir ke bawah<br><i class="fas fa-chevron-down mt-2 text-lg text-torajaGold"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="liturgi-verse" class="py-24 px-6 relative bg-torajaCrimson flex flex-col items-center justify-center">
+            <div class="absolute inset-0 bg-toraja-pattern opacity-10"></div>
+            <div class="max-w-3xl w-full text-center z-10 bg-torajaDark/80 border border-torajaGold/30 p-8 md:p-12 rounded-3xl shadow-2xl relative scroll-pop">
+                <!-- Tiny golden cross as catholic indicator -->
+                <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-torajaGold flex items-center justify-center shadow-lg border border-torajaGoldLight">
+                    <i class="fas fa-cross text-torajaDark text-xl"></i>
+                </div>
+                
+                <h3 class="font-cinzel text-lg tracking-[0.2em] text-torajaGold mt-4 mb-6 uppercase">Liturgi Pertunangan Katolik</h3>
+                <div class="text-torajaGoldLight/90 font-playfair text-base md:text-lg leading-relaxed italic mb-6">
+                    "Inilah perintah-Ku, yaitu supaya kamu saling mengasihi, sama seperti Aku telah mengasihi kamu."
+                </div>
+                <div class="w-12 h-[1px] bg-torajaGold mx-auto my-4"></div>
+                <p class="font-cinzel text-xs tracking-widest text-torajaGold font-bold">Yohanes 15:12</p>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 relative bg-torajaDark flex flex-col items-center">
+            <div class="max-w-5xl w-full z-10">
+                <div class="text-center mb-16 scroll-pop">
+                    <span class="font-cinzel text-xs tracking-[0.3em] text-torajaGold uppercase">Mempelai Pertunangan</span>
+                    <h2 class="font-cinzel text-3xl md:text-5xl font-bold text-shimmer mt-2">Sang Kekasih Kasih</h2>
+                    <p class="text-sm text-torajaGoldLight/60 mt-3 font-light">Atas Kasih Karunia Tuhan Yesus Kristus, kami mengundang Anda untuk menyaksikan persatuan kedua mempelai kami.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 relative">
+                    <!-- Heart element in-between screens (Only visible on MD+) -->
+                    <div class="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-torajaCrimson border border-torajaGold/50 items-center justify-center z-20 shadow-lg glow-pulse">
+                        <i class="fas fa-heart text-torajaGold text-2xl"></i>
+                    </div>
+
+                    <!-- Groom Card -->
+                    <div class="bg-gradient-to-b from-torajaCrimson to-torajaDark p-8 rounded-2xl border border-torajaGold/20 shadow-xl text-center scroll-pop relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-toraja-pattern opacity-5 group-hover:opacity-10 transition-opacity duration-500"></div>
+                        <!-- Frame design -->
+                        <div class="w-40 h-40 mx-auto rounded-full border-4 border-torajaGold p-2 relative mb-6 glow-pulse bg-torajaDark">
+                            <!-- Premium Avatar/SVG Placeholder of Groom -->
+                            <div class="w-full h-full rounded-full bg-torajaCrimson flex items-center justify-center overflow-hidden text-torajaGold">
+                                <i class="fas fa-user-tie text-6xl"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel text-2xl font-bold text-torajaGold">Claris Wijaya M.R</h3>
+                        <p class="text-sm font-semibold tracking-widest text-torajaGoldLight/80 uppercase mt-1">"Claris"</p>
+                        <div class="w-16 h-[1px] bg-torajaGold mx-auto my-4"></div>
+                        <p class="text-sm text-torajaGoldLight/70 font-light mt-2">
+                            Anak Pertama dari Pasangan Suami Istri terhormat:
+                        </p>
+                        <p class="font-playfair text-lg font-bold text-torajaGold mt-2">Bapak Salassa</p>
+                        <p class="text-xs text-torajaGoldLight/60">dan</p>
+                        <p class="font-playfair text-lg font-bold text-torajaGold">Ibu Yulita</p>
+                    </div>
+
+                    <!-- Bride Card -->
+                    <div class="bg-gradient-to-b from-torajaCrimson to-torajaDark p-8 rounded-2xl border border-torajaGold/20 shadow-xl text-center scroll-pop relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-toraja-pattern opacity-5 group-hover:opacity-10 transition-opacity duration-500"></div>
+                        <!-- Frame design -->
+                        <div class="w-40 h-40 mx-auto rounded-full border-4 border-torajaGold p-2 relative mb-6 glow-pulse bg-torajaDark">
+                            <!-- Premium Avatar/SVG Placeholder of Bride -->
+                            <div class="w-full h-full rounded-full bg-torajaCrimson flex items-center justify-center overflow-hidden text-torajaGold">
+                                <i class="fas fa-user-lady text-6xl"><svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg></i>
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel text-2xl font-bold text-torajaGold">Regina Julita</h3>
+                        <p class="text-sm font-semibold tracking-widest text-torajaGoldLight/80 uppercase mt-1">"Gina"</p>
+                        <div class="w-16 h-[1px] bg-torajaGold mx-auto my-4"></div>
+                        <p class="text-sm text-torajaGoldLight/70 font-light mt-2">
+                            Anak dari Pasangan Suami Istri terhormat:
+                        </p>
+                        <p class="font-playfair text-lg font-bold text-torajaGold mt-2">Bapak Yohan</p>
+                        <p class="text-xs text-torajaGoldLight/60">dan</p>
+                        <p class="font-playfair text-lg font-bold text-torajaGold">Ibu Marsella</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 relative bg-torajaRed/40 flex flex-col items-center">
+            <div class="absolute inset-0 bg-toraja-pattern opacity-20"></div>
+            <div class="max-w-4xl w-full z-10">
+                <div class="text-center mb-12 scroll-pop">
+                    <span class="font-cinzel text-xs tracking-[0.3em] text-torajaGold uppercase">Informasi Acara</span>
+                    <h2 class="font-cinzel text-3xl md:text-5xl font-bold text-shimmer mt-2">Lamaran / Pertunangan</h2>
+                    <div class="w-24 h-[1px] bg-torajaGold mx-auto mt-4"></div>
+                </div>
+
+                <!-- Event Details Card -->
+                <div class="bg-torajaDark/95 border-2 border-torajaGold rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden scroll-pop">
+                    <div class="absolute top-0 right-0 w-32 h-32 opacity-10 text-torajaGold pointer-events-none">
+                        <!-- Custom motif overlay -->
+                        <svg class="w-full h-full" fill="currentColor" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-6 text-center md:text-left">
+                            <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-torajaRed/60 border border-torajaGold/30 rounded-full">
+                                <span class="w-2.5 h-2.5 rounded-full bg-torajaGold animate-ping"></span>
+                                <span class="text-xs font-semibold tracking-wider text-torajaGoldLight">HARI BAHAGIA</span>
+                            </div>
+                            <h3 class="font-cinzel text-2xl font-bold text-torajaGold">Pertemuan Keluarga / Lamaran</h3>
+                            
+                            <div class="space-y-4 text-torajaGoldLight/90">
+                                <div class="flex items-center justify-center md:justify-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-torajaCrimson border border-torajaGold/30 flex items-center justify-center text-torajaGold">
+                                        <i class="far fa-calendar-check"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-torajaGoldLight/60 tracking-wider">HARI & TANGGAL</p>
+                                        <p class="font-bold text-lg">Rabu, 08 Juli 2026</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-center md:justify-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-torajaCrimson border border-torajaGold/30 flex items-center justify-center text-torajaGold">
+                                        <i class="far fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-torajaGoldLight/60 tracking-wider">WAKTU (WIT)</p>
+                                        <p class="font-bold text-lg">14.00 WIT (Selesai)</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-center md:justify-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-torajaCrimson border border-torajaGold/30 flex items-center justify-center text-torajaGold">
+                                        <i class="fas fa-map-marker-alt animate-bounce"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-torajaGoldLight/60 tracking-wider">LOKASI ACARA</p>
+                                        <p class="font-bold text-base">Rumah Pihak Perempuan (Desa Rante Pao)</p>
+                                        <p class="text-xs text-torajaGoldLight/50">Rantepao, Kabupaten Toraja Utara</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-4">
+                                <a href="https://maps.app.goo.gl/Qe2zDXV2YvFEG9fh9?g_st=aw" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-8 py-3.5 bg-gradient-to-r from-torajaCrimson to-torajaRed text-torajaGold font-cinzel font-bold text-xs tracking-wider border border-torajaGold/40 rounded-full shadow-lg hover:shadow-torajaGold/20 hover:scale-105 active:scale-95 transition-all duration-300">
+                                    <i class="fas fa-map-marked-alt text-base"></i> BUKA PETA PETUNJUK (GOOGLE MAPS)
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Elegant Visual Map Box Placeholder / Custom Card styling for location -->
+                        <div class="border border-torajaGold/30 bg-torajaCrimson/30 rounded-2xl p-6 text-center relative overflow-hidden flex flex-col justify-between h-72">
+                            <div class="absolute inset-0 bg-toraja-pattern opacity-10"></div>
+                            <div class="z-10 mt-4">
+                                <div class="w-14 h-14 bg-torajaGold text-torajaDark rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-torajaGoldLight shadow-lg glow-pulse">
+                                    <i class="fas fa-compass text-2xl animate-spin" style="animation-duration: 10s;"></i>
+                                </div>
+                                <h4 class="font-cinzel text-lg font-bold text-torajaGold tracking-wider">Rumah Pihak Perempuan</h4>
+                                <p class="text-xs text-torajaGoldLight/70 mt-2 px-4">Desa Rante Pao, tempat diadakannya adat pertemuan keluarga dan liturgi katolik pertunangan suci.</p>
+                            </div>
+                            <div class="z-10 mb-2">
+                                <p class="text-[11px] text-torajaGold/80 tracking-widest uppercase italic">“Kami menanti kehadiran Anda”</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 bg-gradient-to-r from-torajaCrimson via-torajaDark to-torajaCrimson border border-torajaGold/30 rounded-2xl p-8 shadow-2xl text-center scroll-pop">
+                    <span class="font-cinzel text-xs tracking-[0.3em] text-torajaGold uppercase">Waktu Menanti Janji Kudus</span>
+                    <h3 class="font-cinzel text-xl font-bold text-torajaGoldLight mt-2 mb-6">MENGHITUNG MUNDUR</h3>
+                    
+                    <div class="grid grid-cols-4 gap-4 max-w-xl mx-auto">
+                        <div class="bg-torajaRed/20 border border-torajaGold/30 p-4 rounded-xl backdrop-blur-sm">
+                            <span id="days" class="font-cinzel text-2xl md:text-4xl font-bold text-torajaGold">00</span>
+                            <p class="text-[10px] md:text-xs text-torajaGoldLight/70 uppercase tracking-widest mt-1">Hari</p>
+                        </div>
+                        <div class="bg-torajaRed/20 border border-torajaGold/30 p-4 rounded-xl backdrop-blur-sm">
+                            <span id="hours" class="font-cinzel text-2xl md:text-4xl font-bold text-torajaGold">00</span>
+                            <p class="text-[10px] md:text-xs text-torajaGoldLight/70 uppercase tracking-widest mt-1">Jam</p>
+                        </div>
+                        <div class="bg-torajaRed/20 border border-torajaGold/30 p-4 rounded-xl backdrop-blur-sm">
+                            <span id="minutes" class="font-cinzel text-2xl md:text-4xl font-bold text-torajaGold">00</span>
+                            <p class="text-[10px] md:text-xs text-torajaGoldLight/70 uppercase tracking-widest mt-1">Menit</p>
+                        </div>
+                        <div class="bg-torajaRed/20 border border-torajaGold/30 p-4 rounded-xl backdrop-blur-sm">
+                            <span id="seconds" class="font-cinzel text-2xl md:text-4xl font-bold text-torajaGold">00</span>
+                            <p class="text-[10px] md:text-xs text-torajaGoldLight/70 uppercase tracking-widest mt-1">Detik</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 relative bg-torajaDark flex flex-col items-center">
+            <div class="max-w-4xl w-full z-10">
+                <div class="text-center mb-12 scroll-pop">
+                    <span class="font-cinzel text-xs tracking-[0.3em] text-torajaGold uppercase">DOA & UCAPAN</span>
+                    <h2 class="font-cinzel text-3xl md:text-5xl font-bold text-shimmer mt-2">Buku Ucapan Digital</h2>
+                    <p class="text-sm text-torajaGoldLight/60 mt-3 font-light">Kirimkan doa, ucapan selamat, dan konfirmasi kehadiran Anda untuk Claris & Gina.</p>
+                    <div class="w-20 h-[1px] bg-torajaGold mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Wish Form Column -->
+                    <div class="bg-torajaCrimson/40 border border-torajaGold/30 p-6 md:p-8 rounded-2xl shadow-xl backdrop-blur-sm scroll-pop">
+                        <h3 class="font-cinzel text-lg font-bold text-torajaGold mb-6 border-b border-torajaGold/20 pb-3">
+                            <i class="far fa-edit mr-2"></i> Tulis Ucapan Selamat
+                        </h3>
+                        
+                        <form id="rsvp-form" onsubmit="submitWish(event)" class="space-y-4">
+                            <div>
+                                <label for="form-name" class="block text-xs uppercase tracking-widest text-torajaGold/80 mb-2">Nama Lengkap Anda</label>
+                                <input type="text" id="form-name" required class="w-full bg-torajaDark/80 border border-torajaGold/30 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-torajaGold transition duration-300 placeholder:text-torajaGoldLight/30" placeholder="Contoh: Bpk. Yohanes">
+                            </div>
+
+                            <div>
+                                <label for="form-status" class="block text-xs uppercase tracking-widest text-torajaGold/80 mb-2">Konfirmasi Kehadiran</label>
+                                <select id="form-status" required class="w-full bg-torajaDark/80 border border-torajaGold/30 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-torajaGold transition duration-300">
+                                    <option value="Hadir" selected>Ya, Saya Akan Hadir</option>
+                                    <option value="Ragu-Ragu">Masih Ragu-ragu</option>
+                                    <option value="Tidak Hadir">Maaf, Tidak Bisa Hadir</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="form-wish" class="block text-xs uppercase tracking-widest text-torajaGold/80 mb-2">Doa & Ucapan Pemberkatan</label>
+                                <textarea id="form-wish" rows="4" required class="w-full bg-torajaDark/80 border border-torajaGold/30 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-torajaGold transition duration-300 placeholder:text-torajaGoldLight/30" placeholder="Tuliskan doa Katolik yang indah atau ucapan selamat Anda..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-[#AA7C11] via-[#D4AF37] to-[#AA7C11] text-torajaDark font-cinzel font-bold text-sm tracking-widest rounded-lg shadow-lg hover:shadow-torajaGold/20 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300">
+                                KIRIM DOA & KONFIRMASI <i class="fas fa-paper-plane ml-2"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Wishes Display Column -->
+                    <div class="bg-torajaDark/60 border border-torajaGold/30 p-6 md:p-8 rounded-2xl shadow-xl flex flex-col scroll-pop">
+                        <h3 class="font-cinzel text-lg font-bold text-torajaGold mb-4 border-b border-torajaGold/20 pb-3 flex justify-between items-center">
+                            <span><i class="far fa-comments mr-2"></i> Doa Penerima Undangan</span>
+                            <span id="wish-count" class="text-xs font-sans font-normal bg-torajaRed px-2.5 py-1 rounded-full text-white">0 Ucapan</span>
+                        </h3>
+
+                        <!-- Scrollable list of wishes -->
+                        <div id="wishes-list" class="space-y-4 max-h-[350px] overflow-y-auto pr-2 flex-1">
+                            <!-- Wishes will be generated here dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 relative bg-torajaCrimson flex flex-col items-center justify-center text-center">
+            <div class="absolute inset-0 bg-toraja-pattern opacity-10"></div>
+            <div class="max-w-2xl z-10 scroll-pop">
+                <svg class="w-16 h-16 mx-auto text-torajaGold mb-6 fill-current glow-pulse" viewBox="0 0 100 100">
+                    <!-- Heart shaped stylized traditional Torajan ornament cross -->
+                    <path d="M50 15 C35 5, 25 15, 25 35 C25 65, 50 85, 50 85 C50 85, 75 65, 75 35 C75 15, 65 5, 50 15 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M50 25 L50 65 M35 45 L65 45" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                
+                <h3 class="font-cinzel text-xl text-torajaGold font-bold mb-4">Matur Nuwun / Kurru' Sumanga'</h3>
+                <p class="text-sm text-torajaGoldLight/80 leading-relaxed mb-6">
+                    Merupakan suatu kehormatan dan kebahagiaan yang tak bernilai bagi kami sekeluarga, apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.
+                </p>
+                <p class="text-xs text-torajaGold font-light tracking-widest uppercase mb-8">
+                    Tuhan Yesus Memberkati Kita Semua
+                </p>
+
+                <div class="w-24 h-[1px] bg-torajaGold mx-auto my-6"></div>
+                <p class="font-cinzel text-lg font-bold text-shimmer">Kami yang berbahagia,</p>
+                <p class="font-cinzel text-sm text-torajaGoldLight mt-2">Keluarga Besar Claris & Gina</p>
+                
+                <!-- Footer Traditional Toraja Pattern Representation -->
+                <div class="flex justify-center gap-1 mt-8">
+                    <span class="w-3 h-3 bg-torajaGold rotate-45"></span>
+                    <span class="w-3 h-3 bg-torajaRed rotate-45"></span>
+                    <span class="w-3 h-3 bg-torajaGold rotate-45"></span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Check for guest name in URL query parameters (?to=Name)
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const guestName = urlParams.get('to');
+            if (guestName) {
+                document.getElementById('recipient-name').textContent = decodeURIComponent(guestName);
+            }
+            
+            // Load preset prayers
+            initWishes();
+        });
+
+        // Open Invitation Action
+        function openInvitation() {
+            // Unlock page scrolling
+            document.body.classList.remove('overflow-hidden');
+            
+            // Fade out the cover screen
+            const cover = document.getElementById('cover-screen');
+            cover.classList.add('opacity-0', 'pointer-events-none');
+            
+            // Display main container
+            const main = document.getElementById('main-content');
+            main.classList.remove('hidden');
+
+            // Play background music
+            playMusic();
+
+            // Display floating music button
+            document.getElementById('music-btn').classList.remove('hidden');
+
+            // Trigger scroll animation for elements on current screen
+            triggerScrollAnimations();
+        }
+
+        // Music Logic
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+        const musicIcon = document.getElementById('music-icon');
+        let isPlaying = false;
+
+        function playMusic() {
+            music.play().then(() => {
+                isPlaying = true;
+                musicIcon.classList.add('animate-spin');
+            }).catch(e => {
+                console.log("Autoplay was prevented by browser.");
+            });
+        }
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                music.pause();
+                musicIcon.classList.remove('animate-spin');
+                isPlaying = false;
+            } else {
+                music.play();
+                musicIcon.classList.add('animate-spin');
+                isPlaying = true;
+            }
+        });
+
+        // Scroll Animations (Pop-up effect)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        function triggerScrollAnimations() {
+            const animatedElements = document.querySelectorAll('.scroll-pop');
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Countdown Timer
+        // Target Date: 08 July 2026, 14:00 WIT (WIT is UTC+9)
+        const targetDate = new Date("2026-07-08T14:00:00+09:00").getTime();
+
+        const countdownTimer = setInterval(() => {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference < 0) {
+                clearInterval(countdownTimer);
+                document.getElementById('days').textContent = "00";
+                document.getElementById('hours').textContent = "00";
+                document.getElementById('minutes').textContent = "00";
+                document.getElementById('seconds').textContent = "00";
+                return;
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }, 1000);
+
+        // RSVP / Wishes Logic with local storage persistency
+        const defaultWishes = [
+            {
+                name: "Romo Alexander S.Pr",
+                status: "Hadir",
+                wish: "Semoga berkat melimpah bagi Claris dan Gina dalam meniti bahtera persiapan iman pertunangan suci ini. Berkat Tuhan dan restu Bunda Maria senantiasa menyertai keluarga besar.",
+                time: "2 jam yang lalu"
+            },
+            {
+                name: "Keluarga Besar Lembang Rantepao",
+                status: "Hadir",
+                wish: "Kurru' sumanga' diona katuoan baharu! Selamat untuk pertunangan Claris dan Gina. Semoga acara adat dan liturgi Katolik dilancarkan sampai hari pernikahan nanti.",
+                time: "5 jam yang lalu"
+            },
+            {
+                name: "Suster Clara, OSU",
+                status: "Tidak Hadir",
+                wish: "Dari kejauhan saya turut berdoa agar Kasih Kristus terus mengikat hati Claris dan Gina dalam tali kesetiaan sejati. Selamat menjalani masa pertunangan rohani yang indah.",
+                time: "1 hari yang lalu"
+            }
+        ];
+
+        function initWishes() {
+            let localWishes = localStorage.getItem('claris_gina_wedding_wishes');
+            if (!localWishes) {
+                localStorage.setItem('claris_gina_wedding_wishes', JSON.stringify(defaultWishes));
+                localWishes = JSON.stringify(defaultWishes);
+            }
+            renderWishes(JSON.parse(localWishes));
+        }
+
+        function renderWishes(wishes) {
+            const container = document.getElementById('wishes-list');
+            const countBadge = document.getElementById('wish-count');
+            container.innerHTML = '';
+            
+            countBadge.textContent = `${wishes.length} Ucapan`;
+
+            // Sort wishes so the newest is always on top
+            wishes.forEach(item => {
+                const wishCard = document.createElement('div');
+                wishCard.className = "bg-torajaRed/10 border border-torajaGold/20 p-4 rounded-xl relative hover:border-torajaGold/50 transition-colors duration-300";
+                
+                // Attendance badge styling
+                let badgeColor = "bg-green-600/30 text-green-400 border-green-500/30";
+                if (item.status === "Ragu-Ragu") badgeColor = "bg-yellow-600/30 text-yellow-400 border-yellow-500/30";
+                if (item.status === "Tidak Hadir") badgeColor = "bg-red-600/30 text-red-400 border-red-500/30";
+
+                wishCard.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h4 class="font-bold text-sm text-torajaGold">${item.name}</h4>
+                            <span class="text-[10px] text-torajaGoldLight/50">${item.time || 'Baru saja'}</span>
+                        </div>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded border ${badgeColor}">${item.status}</span>
+                    </div>
+                    <p class="text-xs text-torajaGoldLight/90 leading-relaxed font-light mt-1 italic">
+                        "${item.wish}"
+                    </p>
+                `;
+                container.appendChild(wishCard);
+            });
+        }
+
+        function submitWish(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('form-name').value;
+            const status = document.getElementById('form-status').value;
+            const wish = document.getElementById('form-wish').value;
+
+            if (!name || !wish) return;
+
+            const newWish = {
+                name: name,
+                status: status,
+                wish: wish,
+                time: "Baru saja"
+            };
+
+            let currentWishes = JSON.parse(localStorage.getItem('claris_gina_wedding_wishes') || '[]');
+            currentWishes.unshift(newWish); // Add to the top of list
+            
+            localStorage.setItem('claris_gina_wedding_wishes', JSON.stringify(currentWishes));
+            renderWishes(currentWishes);
+
+            // Reset Form fields
+            document.getElementById('form-name').value = '';
+            document.getElementById('form-wish').value = '';
+            
+            // Optional custom success box toast instead of alert()
+            const successToast = document.createElement('div');
+            successToast.className = "fixed bottom-24 left-1/2 -translate-x-1/2 bg-torajaGold text-torajaDark font-cinzel font-bold py-3 px-6 rounded-full shadow-2xl z-[150] transition-all duration-500 flex items-center gap-2 transform translate-y-10 opacity-0";
+            successToast.innerHTML = `<i class="fas fa-check-circle"></i> Doa berhasil dikirim!`;
+            document.body.appendChild(successToast);
+            
+            setTimeout(() => {
+                successToast.classList.remove('translate-y-10', 'opacity-0');
+            }, 100);
+
+            setTimeout(() => {
+                successToast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => successToast.remove(), 500);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
